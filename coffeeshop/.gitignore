@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.py.class
+
+# Django
+db.sqlite3
+/media/
+staticfiles/
+
+# Entornos virtuales
+env/
+venv/
+.venv/
+
+# VS Code
+.vscode/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+  .card {
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease-in-out;
+  }
+
+  .card:hover {
+    transform: scale(1.03);
+  }
+
+  .card img {
+    width: 100%;
+    height: 200px; /* altura fija */
+    object-fit: cover; /* evita que se estire o deforme */
+  }
+
+  .card-body {
+    flex-grow: 1;
+    text-align: center;
+  }
+
+  .card-title {
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .btn {
+    border-radius: 8px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<h1 class="text-center my-4">Bienvenido a nuestra tienda online ☕</h1>
+
+<div class="row justify-content-center">
+    {% if coffees %}
+        {% for coffee in coffees %}
+            <div class="col-md-4 mb-4 d-flex justify-content-center">
+                <div class="card shadow-sm" style="width: 18rem;">
+                    <img src="{{ coffee.image }}" class="card-img-top" alt="{{ coffee.name }}">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ coffee.name }}</h5>
+                        <p class="card-text">${{ coffee.price }}</p>
+                        <a href="{% url 'add_to_cart' coffee.id %}" class="btn btn-primary w-100">
+                            Añadir a la cesta 🛒
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        {% if request.GET.q %}
+            <p class="text-center mt-4 fs-5">No se encontraron cafés con el nombre "{{ request.GET.q }}" ☕</p>
+        {% else %}
+            <p class="text-center mt-4 fs-5">No hay cafés disponibles por el momento ☕</p>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}
